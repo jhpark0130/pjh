@@ -1,22 +1,21 @@
 #!/usr/bin/env python3
-"""Flat-plate benchmark for 3D-GAPS: expected values and pass/fail check.
+"""3D-GAPS 평판 검증: 기대값 계산과 합격 여부 점검.
 
-Abbreviations
-  CXN   charge-exchange neutral
-  INJ   injection surface (also the loss surface) of the 3D-GAPS model
-  SE    standard error of the mean over steps
-  EM_CTE / EM_TAB  constant-energy / tabulated-energy injection models
+약어
+  CXN   charge-exchange neutral, 전하교환 중성입자
+  INJ   3D-GAPS 모델의 입자 주입면(손실면 겸용)
+  SE    standard error, 단계별 값의 평균에 대한 표준오차
+  EM_CTE / EM_TAB  고정 에너지 주입 모델 / 표(cxn_tab.dat)에서 에너지를 추출하는 모델
 
-Sub-commands
-  expected   print the hand-calculated reference values
-  check      compare a finished run (stat.dat, optional erosion_rate.py CSV)
-             with the reference values
+하위 명령
+  expected   손계산 기준값을 출력
+  check      끝난 계산(stat.dat, 선택적으로 erosion_rate.py의 CSV)을 기준값과 비교
 
-The yield Y can come from three places, in order of preference:
-  --Y 0.0022              a single value read from the code's own yield data
-  --ytable yield_W.csv    two columns E_eV,Y (the code's data, or SDTrimSP)
-  --eckstein q,lam,mu,Eth Eckstein-Preuss 2003 fit [formula from memory,
-                          check it against the paper before relying on it]
+수율 Y는 아래 세 가지 중 하나로 줍니다(우선순위 순).
+  --Y 0.0022              코드 자체의 수율 자료에서 읽은 값 하나
+  --ytable yield_W.csv    에너지(eV)와 Y의 두 열 파일(코드 자료 또는 SDTrimSP 결과)
+  --eckstein q,lam,mu,Eth Eckstein-Preuss 2003 맞춤식 [식은 기억에 의존해 작성했으므로
+                          사용 전에 논문과 대조할 것]
 """
 import argparse
 import csv
