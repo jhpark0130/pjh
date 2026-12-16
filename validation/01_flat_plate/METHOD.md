@@ -1,5 +1,7 @@
 # Benchmark 1: flat plate under a single D flux (3D-GAPS)
 
+> **Superseded in part (2026-12-16).** Run D below cannot be tested with a flat plate (no sputtered atom returns to a wall). The commands in section 6 are replaced by `PROCEDURE_ko.md`. See section 0 there.
+
 Date: 2026-12-15. Status: method and checking script ready; the runs have not been made.
 
 ## Abbreviations
