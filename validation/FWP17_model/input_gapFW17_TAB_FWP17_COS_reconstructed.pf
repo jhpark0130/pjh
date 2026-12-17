@@ -1,0 +1,648 @@
+{ SECTION 00: variables
+# =====================
+d		= 400
+fe		= 25
+cu		= 28
+w		= 42
+PPS		= 100000
+PPC		= 500
+Dflux	= 8.7607e+15 #cm^-2s^-1
+} +++++++++++++++++++++++++++++++++++++++
+#
+{ SECTION 01: schedule general
+# =============================
+# simulation
+TaskName				= ITER_gapFW17_TAB_FWP17_COS
+suffix					=
+number_of_steps			= 2000
+simulation_time_step 	= 1.0
+integration_time_step 	= 1.0
+random_seed 			= 0
+#314159265
+# physics
+is_sputtering = 1
+is_chemical_erosion = 0
+chemical_erosion_yield	= 0.01
+factor_phys = 1.
+factor_chem = 1.
+# output
+output_each		= 1
+moutput_each	= 1
+moutput_count	= 1
+} +++++++++++++++++++++++++++++++++++++++
+#
+{ SECTION 02: schedule sources
+# =============================
+# Source Types
+ST_Background	= 1
+ST_Erosion		= 2
+ST_External		= 3
+ST_Global		= 4
+# Flux Types
+FT_UNIFORM = 0
+FT_LOADFIT = 1
+FT_AUTOSIM = 2
+FT_GLOBAL  = 4
+# Particle Origins
+PO_USER = 0
+PO_PHYS = 1
+#
+number_of_sources = 2
+source[0] = BG
+source[1] = gblPHYS
+# background (d)
+BG.enabled = 1
+BG.type = @ST_Background
+BG.surface = INJ
+BG.elemcount = 1
+BG.element[0].code = @d
+BG.[_d].ikeep = 0
+BG.[_d].npart = @PPS
+BG.[_d].ftype = @FT_UNIFORM
+BG.[_d].flux = @Dflux
+BG.[_d].content[1] = 1
+BG.[_d].models[1] = mDbgn
+# physically sputtered
+gblPHYS.enabled = @is_sputtering
+gblPHYS.type = @ST_Global
+gblPHYS.flag = @PO_PHYS
+gblPHYS.npartdef = @PPC
+gblPHYS.elemcount = 3
+gblPHYS.element[0].code = @fe
+gblPHYS.element[1].code = @cu
+gblPHYS.element[2].code = @w
+gblPHYS.[fe].models[2] = mXsp
+gblPHYS.[cu].models[2] = mXsp
+gblPHYS.[_w].models[2] = mXsp
+#
+} +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#
+{ SECTION 03: geometry
+# ====================
+# Surface Types
+ST_LossRegion 	= -1
+ST_Transparent	= 0
+ST_Normal		= 1
+ST_Reflection	= 2
+ST_Sticking		= 3
+ST_Periodic		= 4
+# Geometry Types
+GT_PLANE		= 1
+GT_QUAD			= 10
+GT_CYLINDER		= 2
+GT_DISC			= 3
+#
+number_of_surfaces = 24
+#
+surface[0] = PeriodicWallFront
+surface[1] = Bottom
+surface[2] = WallR1
+surface[3] = WallR2
+surface[4] = WallR3
+surface[5] = WallR4
+surface[6] = WallR5
+surface[7] = WallR6
+surface[8] = WallR7
+surface[9] = WallR8
+surface[10] = WallR9
+surface[11] = WallR10
+surface[12] = WallL1
+surface[13] = WallL2
+surface[14] = WallL3
+surface[15] = WallL4
+surface[16] = WallL5
+surface[17] = WallL6
+surface[18] = WallL7
+surface[19] = WallL8
+surface[20] = WallL9
+surface[21] = WallL10
+surface[22] = INJ
+surface[23] = PeriodicWallBack
+#
+WallR1.geometry	= @GT_PLANE
+WallR1.type	= @ST_Normal
+WallR1.O	= 33.22250000 0.00000000 49.30710756
+WallR1.e[0]	= -0.99272344 0.00000000 -0.12041667
+WallR1.e[1]	= -0.00000000 -1.00000000 0.00000000
+WallR1.e[2]	= -0.12041667 0.00000000 0.99272344
+WallR1.lim[1].min	= -50.00000000
+WallR1.lim[1].max	= 50.00000000
+WallR1.lim[2].min	= 0
+WallR1.lim[2].max	= 6.00000000
+WallR1.m[1]	= 1
+WallR1.m[2]	= 8
+WallR1.CR[0].ilayer.element[0].code = @w
+WallR1.CR[0].blayer.element[0].code = @w
+#
+WallR2.geometry	= @GT_PLANE
+WallR2.type	= @ST_Normal
+WallR2.O	= 33.45000000 0.00000000 47.32008875
+WallR2.e[0]	= -0.99350940 0.00000000 -0.11375000
+WallR2.e[1]	= -0.00000000 -1.00000000 0.00000000
+WallR2.e[2]	= -0.11375000 0.00000000 0.99350940
+WallR2.lim[1].min	= -50.00000000
+WallR2.lim[1].max	= 50.00000000
+WallR2.lim[2].min	= 0
+WallR2.lim[2].max	= 2.00000000
+WallR2.m[1]	= 1
+WallR2.m[2]	= 3
+WallR2.CR[0].ilayer.element[0].code = @cu
+WallR2.CR[0].blayer.element[0].code = @cu
+#
+WallR3.geometry	= @GT_PLANE
+WallR3.type	= @ST_Normal
+WallR3.O	= 30.00000000 0.00000000 47.32008875
+WallR3.e[0]	= -0.00000000 0.00000000 1.00000000
+WallR3.e[1]	= 0.00000000 -1.00000000 0.00000000
+WallR3.e[2]	= 1.00000000 0.00000000 0.00000000
+WallR3.lim[1].min	= -50.00000000
+WallR3.lim[1].max	= 50.00000000
+WallR3.lim[2].min	= 0
+WallR3.lim[2].max	= 3.45000000
+WallR3.m[1]	= 1
+WallR3.m[2]	= 5
+WallR3.CR[0].ilayer.element[0].code = @cu
+WallR3.CR[0].blayer.element[0].code = @cu
+#
+WallR4.geometry	= @GT_PLANE
+WallR4.type	= @ST_Normal
+WallR4.O	= 31.06000000 0.00000000 38.58416292
+WallR4.e[0]	= -0.99271884 0.00000000 -0.12045455
+WallR4.e[1]	= -0.00000000 -1.00000000 0.00000000
+WallR4.e[2]	= -0.12045455 0.00000000 0.99271884
+WallR4.lim[1].min	= -50.00000000
+WallR4.lim[1].max	= 50.00000000
+WallR4.lim[2].min	= 0
+WallR4.lim[2].max	= 8.80000000
+WallR4.m[1]	= 1
+WallR4.m[2]	= 12
+WallR4.CR[0].ilayer.element[0].code = @cu
+WallR4.CR[0].blayer.element[0].code = @cu
+#
+WallR5.geometry	= @GT_PLANE
+WallR5.type	= @ST_Normal
+WallR5.O	= 32.44500000 0.00000000 27.16786865
+WallR5.e[0]	= -0.99272124 0.00000000 -0.12043478
+WallR5.e[1]	= -0.00000000 -1.00000000 0.00000000
+WallR5.e[2]	= -0.12043478 0.00000000 0.99272124
+WallR5.lim[1].min	= -50.00000000
+WallR5.lim[1].max	= 50.00000000
+WallR5.lim[2].min	= 0
+WallR5.lim[2].max	= 11.50000000
+WallR5.m[1]	= 1
+WallR5.m[2]	= 15
+WallR5.CR[0].ilayer.element[0].code = @fe
+WallR5.CR[0].blayer.element[0].code = @fe
+#
+WallR6.geometry	= @GT_PLANE
+WallR6.type	= @ST_Normal
+WallR6.O	= 33.20800000 0.00000000 20.88402182
+WallR6.e[0]	= -0.99270882 0.00000000 -0.12053712
+WallR6.e[1]	= -0.00000000 -1.00000000 0.00000000
+WallR6.e[2]	= -0.12053712 0.00000000 0.99270882
+WallR6.lim[1].min	= -50.00000000
+WallR6.lim[1].max	= 50.00000000
+WallR6.lim[2].min	= 0
+WallR6.lim[2].max	= 6.33000000
+WallR6.m[1]	= 1
+WallR6.m[2]	= 8
+WallR6.CR[0].ilayer.element[0].code = @fe
+WallR6.CR[0].blayer.element[0].code = @fe
+#
+WallR7.geometry	= @GT_PLANE
+WallR7.type	= @ST_Normal
+WallR7.O	= 30.00000000 0.00000000 20.50767623
+WallR7.e[0]	= -0.11651566 0.00000000 0.99318885
+WallR7.e[1]	= 0.00000000 -1.00000000 0.00000000
+WallR7.e[2]	= 0.99318885 0.00000000 0.11651566
+WallR7.lim[1].min	= -50.00000000
+WallR7.lim[1].max	= 50.00000000
+WallR7.lim[2].min	= 0
+WallR7.lim[2].max	= 3.23000000
+WallR7.m[1]	= 1
+WallR7.m[2]	= 5
+WallR7.CR[0].ilayer.element[0].code = @fe
+WallR7.CR[0].blayer.element[0].code = @fe
+#
+WallR8.geometry	= @GT_PLANE
+WallR8.type	= @ST_Normal
+WallR8.O	= 30.00000000 0.00000000 10.00767623
+WallR8.e[0]	= -1.00000000 0.00000000 0.00000000
+WallR8.e[1]	= 0.00000000 -1.00000000 0.00000000
+WallR8.e[2]	= 0.00000000 0.00000000 1.00000000
+WallR8.lim[1].min	= -50.00000000
+WallR8.lim[1].max	= 50.00000000
+WallR8.lim[2].min	= 0
+WallR8.lim[2].max	= 10.50000000
+WallR8.m[1]	= 1
+WallR8.m[2]	= 14
+WallR8.CR[0].ilayer.element[0].code = @fe
+WallR8.CR[0].blayer.element[0].code = @fe
+#
+WallR9.geometry	= @GT_PLANE
+WallR9.type	= @ST_Normal
+WallR9.O	= 34.09400000 0.00000000 10.35845394
+WallR9.e[0]	= 0.08536814 0.00000000 -0.99634948
+WallR9.e[1]	= 0.00000000 -1.00000000 -0.00000000
+WallR9.e[2]	= -0.99634948 0.00000000 -0.08536814
+WallR9.lim[1].min	= -50.00000000
+WallR9.lim[1].max	= 50.00000000
+WallR9.lim[2].min	= 0
+WallR9.lim[2].max	= 4.10900000
+WallR9.m[1]	= 1
+WallR9.m[2]	= 6
+WallR9.CR[0].ilayer.element[0].code = @fe
+WallR9.CR[0].blayer.element[0].code = @fe
+#
+WallR10.geometry	= @GT_PLANE
+WallR10.type	= @ST_Normal
+WallR10.O	= 35.00000000 0.00000000 0.00000000
+WallR10.e[0]	= -0.99619676 0.00000000 -0.08713214
+WallR10.e[1]	= -0.00000000 -1.00000000 0.00000000
+WallR10.e[2]	= -0.08713214 0.00000000 0.99619676
+WallR10.lim[1].min	= -50.00000000
+WallR10.lim[1].max	= 50.00000000
+WallR10.lim[2].min	= 0
+WallR10.lim[2].max	= 10.39800000
+WallR10.m[1]	= 1
+WallR10.m[2]	= 13
+WallR10.CR[0].ilayer.element[0].code = @fe
+WallR10.CR[0].blayer.element[0].code = @fe
+#
+WallL1.geometry	= @GT_PLANE
+WallL1.type	= @ST_Normal
+WallL1.O	= -33.22250000 0.00000000 49.30710756
+WallL1.e[0]	= 0.99272344 -0.00000000 -0.12041667
+WallL1.e[1]	= 0.00000000 1.00000000 -0.00000000
+WallL1.e[2]	= 0.12041667 0.00000000 0.99272344
+WallL1.lim[1].min	= -50.00000000
+WallL1.lim[1].max	= 50.00000000
+WallL1.lim[2].min	= 0
+WallL1.lim[2].max	= 6.00000000
+WallL1.m[1]	= 1
+WallL1.m[2]	= 8
+WallL1.CR[0].ilayer.element[0].code = @w
+WallL1.CR[0].blayer.element[0].code = @w
+#
+WallL2.geometry	= @GT_PLANE
+WallL2.type	= @ST_Normal
+WallL2.O	= -33.45000000 0.00000000 47.32008875
+WallL2.e[0]	= 0.99350940 -0.00000000 -0.11375000
+WallL2.e[1]	= 0.00000000 1.00000000 -0.00000000
+WallL2.e[2]	= 0.11375000 0.00000000 0.99350940
+WallL2.lim[1].min	= -50.00000000
+WallL2.lim[1].max	= 50.00000000
+WallL2.lim[2].min	= 0
+WallL2.lim[2].max	= 2.00000000
+WallL2.m[1]	= 1
+WallL2.m[2]	= 3
+WallL2.CR[0].ilayer.element[0].code = @cu
+WallL2.CR[0].blayer.element[0].code = @cu
+#
+WallL3.geometry	= @GT_PLANE
+WallL3.type	= @ST_Normal
+WallL3.O	= -30.00000000 0.00000000 47.32008875
+WallL3.e[0]	= 0.00000000 -0.00000000 1.00000000
+WallL3.e[1]	= 0.00000000 1.00000000 0.00000000
+WallL3.e[2]	= -1.00000000 0.00000000 0.00000000
+WallL3.lim[1].min	= -50.00000000
+WallL3.lim[1].max	= 50.00000000
+WallL3.lim[2].min	= 0
+WallL3.lim[2].max	= 3.45000000
+WallL3.m[1]	= 1
+WallL3.m[2]	= 5
+WallL3.CR[0].ilayer.element[0].code = @cu
+WallL3.CR[0].blayer.element[0].code = @cu
+#
+WallL4.geometry	= @GT_PLANE
+WallL4.type	= @ST_Normal
+WallL4.O	= -31.06000000 0.00000000 38.58416292
+WallL4.e[0]	= 0.99271884 -0.00000000 -0.12045455
+WallL4.e[1]	= 0.00000000 1.00000000 -0.00000000
+WallL4.e[2]	= 0.12045455 0.00000000 0.99271884
+WallL4.lim[1].min	= -50.00000000
+WallL4.lim[1].max	= 50.00000000
+WallL4.lim[2].min	= 0
+WallL4.lim[2].max	= 8.80000000
+WallL4.m[1]	= 1
+WallL4.m[2]	= 12
+WallL4.CR[0].ilayer.element[0].code = @cu
+WallL4.CR[0].blayer.element[0].code = @cu
+#
+WallL5.geometry	= @GT_PLANE
+WallL5.type	= @ST_Normal
+WallL5.O	= -32.44500000 0.00000000 27.16786865
+WallL5.e[0]	= 0.99272124 -0.00000000 -0.12043478
+WallL5.e[1]	= 0.00000000 1.00000000 -0.00000000
+WallL5.e[2]	= 0.12043478 0.00000000 0.99272124
+WallL5.lim[1].min	= -50.00000000
+WallL5.lim[1].max	= 50.00000000
+WallL5.lim[2].min	= 0
+WallL5.lim[2].max	= 11.50000000
+WallL5.m[1]	= 1
+WallL5.m[2]	= 15
+WallL5.CR[0].ilayer.element[0].code = @fe
+WallL5.CR[0].blayer.element[0].code = @fe
+#
+WallL6.geometry	= @GT_PLANE
+WallL6.type	= @ST_Normal
+WallL6.O	= -33.20800000 0.00000000 20.88402182
+WallL6.e[0]	= 0.99270882 -0.00000000 -0.12053712
+WallL6.e[1]	= 0.00000000 1.00000000 -0.00000000
+WallL6.e[2]	= 0.12053712 0.00000000 0.99270882
+WallL6.lim[1].min	= -50.00000000
+WallL6.lim[1].max	= 50.00000000
+WallL6.lim[2].min	= 0
+WallL6.lim[2].max	= 6.33000000
+WallL6.m[1]	= 1
+WallL6.m[2]	= 8
+WallL6.CR[0].ilayer.element[0].code = @fe
+WallL6.CR[0].blayer.element[0].code = @fe
+#
+WallL7.geometry	= @GT_PLANE
+WallL7.type	= @ST_Normal
+WallL7.O	= -30.00000000 0.00000000 20.50767623
+WallL7.e[0]	= 0.11651566 -0.00000000 0.99318885
+WallL7.e[1]	= 0.00000000 1.00000000 0.00000000
+WallL7.e[2]	= -0.99318885 0.00000000 0.11651566
+WallL7.lim[1].min	= -50.00000000
+WallL7.lim[1].max	= 50.00000000
+WallL7.lim[2].min	= 0
+WallL7.lim[2].max	= 3.23000000
+WallL7.m[1]	= 1
+WallL7.m[2]	= 5
+WallL7.CR[0].ilayer.element[0].code = @fe
+WallL7.CR[0].blayer.element[0].code = @fe
+#
+WallL8.geometry	= @GT_PLANE
+WallL8.type	= @ST_Normal
+WallL8.O	= -30.00000000 0.00000000 10.00767623
+WallL8.e[0]	= 1.00000000 -0.00000000 -0.00000000
+WallL8.e[1]	= 0.00000000 1.00000000 -0.00000000
+WallL8.e[2]	= 0.00000000 0.00000000 1.00000000
+WallL8.lim[1].min	= -50.00000000
+WallL8.lim[1].max	= 50.00000000
+WallL8.lim[2].min	= 0
+WallL8.lim[2].max	= 10.50000000
+WallL8.m[1]	= 1
+WallL8.m[2]	= 14
+WallL8.CR[0].ilayer.element[0].code = @fe
+WallL8.CR[0].blayer.element[0].code = @fe
+#
+WallL9.geometry	= @GT_PLANE
+WallL9.type	= @ST_Normal
+WallL9.O	= -34.09400000 0.00000000 10.35845394
+WallL9.e[0]	= -0.08536814 -0.00000000 -0.99634948
+WallL9.e[1]	= -0.00000000 1.00000000 0.00000000
+WallL9.e[2]	= 0.99634948 0.00000000 -0.08536814
+WallL9.lim[1].min	= -50.00000000
+WallL9.lim[1].max	= 50.00000000
+WallL9.lim[2].min	= 0
+WallL9.lim[2].max	= 4.10900000
+WallL9.m[1]	= 1
+WallL9.m[2]	= 6
+WallL9.CR[0].ilayer.element[0].code = @fe
+WallL9.CR[0].blayer.element[0].code = @fe
+#
+WallL10.geometry	= @GT_PLANE
+WallL10.type	= @ST_Normal
+WallL10.O	= -35.00000000 0.00000000 0.00000000
+WallL10.e[0]	= 0.99619676 -0.00000000 -0.08713214
+WallL10.e[1]	= 0.00000000 1.00000000 -0.00000000
+WallL10.e[2]	= 0.08713214 0.00000000 0.99619676
+WallL10.lim[1].min	= -50.00000000
+WallL10.lim[1].max	= 50.00000000
+WallL10.lim[2].min	= 0
+WallL10.lim[2].max	= 10.39800000
+WallL10.m[1]	= 1
+WallL10.m[2]	= 13
+WallL10.CR[0].ilayer.element[0].code = @fe
+WallL10.CR[0].blayer.element[0].code = @fe
+#
+Bottom.geometry	= @GT_PLANE
+Bottom.type	= @ST_Normal
+Bottom.O	= -35.00000000 0.00000000 0.00000000
+Bottom.e[0]	= 0.00000000 0.00000000 1.00000000
+Bottom.e[1]	= 0.00000000 -1.00000000 0.00000000
+Bottom.e[2]	= 1.00000000 0.00000000 0.00000000
+Bottom.lim[1].min	= -50.00000000
+Bottom.lim[1].max	= 50.00000000
+Bottom.lim[2].min	= 0
+Bottom.lim[2].max	= 70.00000000
+Bottom.m[1]	= 1
+Bottom.m[2]	= 88
+Bottom.CR[0].ilayer.element[0].code = @fe
+Bottom.CR[0].blayer.element[0].code = @fe
+#
+INJ.geometry	= @GT_PLANE
+INJ.type	= @ST_LossRegion
+INJ.O	= -32.50000000 0.00000000 55.26344819
+INJ.e[0]	= 0.00000000 0.00000000 -1.00000000
+INJ.e[1]	= -0.00000000 1.00000000 0.00000000
+INJ.e[2]	= 1.00000000 0.00000000 0.00000000
+INJ.lim[1].min	= -50.00000000
+INJ.lim[1].max	= 50.00000000
+INJ.lim[2].min	= 0
+INJ.lim[2].max	= 65.00000000
+INJ.m[1]	= 1
+INJ.m[2]	= 1
+INJ.CR[0].ilayer.element[0].code = @w
+INJ.CR[0].blayer.element[0].code = @w
+#
+PeriodicWallFront.geometry	= @GT_PLANE
+PeriodicWallFront.type	= @ST_Periodic
+PeriodicWallFront.O	    = 0 -50.00000000 0
+PeriodicWallFront.e[0]	= 0 +1 0
+PeriodicWallFront.e[1]	= 0 0 +1
+PeriodicWallFront.e[2]	= +1 0 0
+PeriodicWallFront.lim[1].min	= 0
+PeriodicWallFront.lim[1].max	= 55.26344819
+PeriodicWallFront.lim[2].min	= -35.00000000
+PeriodicWallFront.lim[2].max	= 35.00000000
+PeriodicWallFront.m[1]	= 1
+PeriodicWallFront.m[2]	= 1
+PeriodicWallFront.tp.name = PeriodicWallBack
+PeriodicWallFront.tp.C		= 0 0 0
+PeriodicWallFront.tp.I		= -1 1 -1
+#
+PeriodicWallBack.geometry	= @GT_PLANE
+PeriodicWallBack.type	= @ST_Periodic
+PeriodicWallBack.O	    = 0 50.00000000 0
+PeriodicWallBack.e[0]	= 0 -1 0
+PeriodicWallBack.e[1]	= 0 0 +1
+PeriodicWallBack.e[2]	= -1 0 0
+PeriodicWallBack.lim[1].min	= 0
+PeriodicWallBack.lim[1].max	= 55.26344819
+PeriodicWallBack.lim[2].min	= -35.00000000
+PeriodicWallBack.lim[2].max	= 35.00000000
+PeriodicWallBack.m[1]	= 1
+PeriodicWallBack.m[2]	= 1
+PeriodicWallBack.tp.name = PeriodicWallFront
+PeriodicWallBack.tp.C		= 0 0 0
+PeriodicWallBack.tp.I		= -1 1 -1
+#
+} +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#
+{ SECTION 05: elements database
+# =============================
+# mass in a.m.u., atomic density in particles per cubic A, Esb in eV
+number_of_elements = 4
+element[0]  = _d
+element[1]	= _w
+element[2]	= cu
+element[3]	= fe
+#
+typename[0] = blk
+typename[1] = _bg
+typename[2] = ephys
+#
+# H - hydrogen							xx [H] xx
+[_h].code = 300
+[_h].mass = 1.0079
+[_h].z = 1
+[_h].atomic_density = 0.04231
+[_h].Esb = 2.25941
+[_h].weighted = no
+# D - deiterium							xx [D] xx
+[_d].code = 400
+[_d].mass = 2.0
+[_d].z = 1
+[_d].atomic_density = 0.04231
+[_d].Esb = 2.25941
+[_d].weighted = no
+# Fe - iron							xx [Fe] xx
+[fe].code = 25
+[fe].mass = 55.847
+[fe].z = 26
+[fe].atomic_density = 0.08491
+[fe].Esb = 4.30635
+[fe].weighted = yes
+# Cu - copper							xx [Cu] xx
+[cu].code = 28
+[cu].mass = 63.546
+[cu].z = 29
+[cu].atomic_density = 0.08486
+[cu].Esb = 3.49898
+[cu].weighted = yes
+# W - tungsten							xx [W] xx
+[_w].code = 42
+[_w].mass = 183.85
+[_w].z = 74
+[_w].atomic_density = 0.06306
+[_w].Esb = 8.82000
+[_w].print = yes
+[_w].weighted = yes
+#
+} +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#
+{ SECTION 06: reflection coefficients fitting data and sputterign yields
+# ================================================
+# any-on-any reflection coefficient depending on energy and incident angle
+# index [0] corresponds to energy-dependence, index [1] - to angular-dependence
+# in [i][j] i corresponds to energy, j corresponds to angle
+[_d].segment[0][0].A[0][0] 	 = 0.5
+[fe].segment[0][0].A[0][0] 	 = 0.0
+[cu].segment[0][0].A[0][0] 	 = 0.0
+[w_].segment[0][0].A[0][0] 	 = 0.0
+#
+# MD sticking and sputtering data (only for hydrocarbons based on Tichmann)
+MDStickFile = MD_sticking.m
+MDSputtFile = MD_sputtering.m
+#
+# sputter yields in case no Eckstein or old ERO data available (0.0 as default)
+[_d]->[_w].Y = 0.0
+[_d]->[fe].Y = 0.0
+[_d]->[cu].Y = 0.0
+#
+# and so on - defaults are 0.0 even if there is no corresponding line!
+#
+} +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#
+{ SECTION 07: models
+# ================================================
+# energy models
+EM_EXT = -3
+EM_CTE = 0
+EM_MAX = 1
+EM_THO = 2
+EM_ERO = 3
+EM_EMD = 4
+EM_ARB = 5
+EM_OLD = 6
+EM_FRA = 7
+EM_CXN = 8
+EM_TAB = 10
+# angular models
+AM_EXT = -3
+AM_CTE = 10
+AM_CTE1 = 11
+AM_CTE2 = 12
+AM_ISO = 1
+AM_COS = 2
+AM_SPE = 3
+AM_ARB = 5
+AM_ERO = 6
+AM_EMD = 7
+# reflection models
+RM_CTE = 0
+RM_FIT = 1
+RM_ERO = 3
+RM_EMD = 4
+RM_ARB = 5
+#
+# D bg neutrals
+mDef.RNmain_model = @RM_FIT
+mDef.RNfall_model = @RM_FIT
+mDef.Einj_model = @EM_CTE
+mDef.Einj_value = 10.0
+mDef.Ainj_model = @AM_ISO
+mDef.Ainj_value = 90.0
+# indicate which models to use for reflection if RM_EMD and RM_ERO cannot be applied
+mDef.Eref_model = @EM_OLD
+mDef.Eref_value = 0.0
+mDef.Aref_model = @AM_COS
+mDef.Aref_value = 90.0
+#
+# D bg neutrals
+mDbgn.RNmain_model = @RM_ERO
+mDbgn.RNfall_model = @RM_FIT
+mDbgn.Einj_model = @EM_TAB
+mDbgn.Einj_value = 10.0
+mDbgn.Ainj_model = @AM_COS
+mDbgn.Ainj_value = 90.0
+# indicate which models to use for reflection if RM_EMD and RM_ERO cannot be applied
+mDbgn.Eref_model = @EM_OLD
+mDbgn.Eref_value = 0.3
+mDbgn.Aref_model = @AM_COS
+mDbgn.Aref_value = 90.0
+#
+# Be, W, Cu physically sputtered
+mXsp.RNmain_model = @RM_FIT
+mXsp.RNfall_model = @RM_FIT
+mXsp.Einj_model = @EM_CTE
+mXsp.Einj_value = 10.0
+mXsp.Ainj_model = @AM_COS
+mXsp.Ainj_value = 90.0
+# indicate which models to use for reflection if RM_EMD and RM_ERO cannot be applied
+mXsp.Eref_model = @EM_FRA
+mXsp.Eref_value = 0.3
+mXsp.Aref_model = @AM_COS
+mXsp.Aref_value = 90.0
+#
+# BeD2 chemically eroded
+mBeD2ch.RNmain_model = @RM_FIT
+mBeD2ch.RNfall_model = @RM_FIT
+mBeD2ch.Einj_model = @EM_CTE
+mBeD2ch.Einj_value = 0.05
+mBeD2ch.Ainj_model = @AM_ISO
+mBeD2ch.Ainj_value = 90.0
+# indicate which models to use for reflection if RM_EMD and RM_ERO cannot be applied
+mBeD2ch.Eref_model = @EM_CTE
+mBeD2ch.Eref_value = 0.05
+mBeD2ch.Aref_model = @AM_SPE
+mBeD2ch.Aref_value = 90.0
+#
+} +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#
+# FILE END
+
